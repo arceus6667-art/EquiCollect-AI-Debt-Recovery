@@ -7,7 +7,7 @@ test('Private workspace authentication, transactional import and persistent audi
  process.env.SESSION_SECRET='ci-only-random-session-secret-at-least-32-characters';
  process.env.ADMIN_EMAIL='admin@example.invalid';
  process.env.ADMIN_PASSWORD='ci-only-strong-password';
- const {default:handler}=await import('../api/[...path].mjs');
+ const {default:handler}=await import('../api/index.mjs');
  const {baselineInput}=await import('../server/model.mjs');
  const {sql}=await import('../server/database.mjs');
  const db=postgres(process.env.DATABASE_URL,{ssl:false,max:1,prepare:false});

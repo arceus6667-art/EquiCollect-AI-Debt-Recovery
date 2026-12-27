@@ -1,7 +1,7 @@
 name: Verify live Vercel deployment
 on:
   push:
-    paths: ['.github/workflows/live.yml']
+    paths: ['.github/workflows/live.yml', 'api/**', 'vercel.json']
   workflow_dispatch:
 permissions:
   contents: read
@@ -16,8 +16,15 @@ jobs:
       - name: Check public frontend and live model API
         run: |
           python - <<'PY'
-          import urllib.request,json
+          import urllib.request,json,time
           base="https://equicollect-ai-debt-recovery.vercel.app"
+          for attempt in range(60):
+              try:
+                  with urllib.request.urlopen(base+"/api/accounts/EQ-1001/policy",timeout=15) as response:
+                      if response.status==200: break
+              except Exception:
+                  if attempt==59: raise
+                  time.sleep(5)
           for path in ["/","/api/health","/api/dashboard"]:
               with urllib.request.urlopen(base+path,timeout=45) as response:
                   assert response.status==200

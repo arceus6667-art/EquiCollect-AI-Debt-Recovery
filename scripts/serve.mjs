@@ -1,7 +1,7 @@
 import {createServer} from 'node:http';
 import {readFile,stat} from 'node:fs/promises';
 import {resolve,extname,sep} from 'node:path';
-import handler from '../api/[...path].mjs';
+import handler from '../api/index.mjs';
 const root=resolve('dist');
 const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.png':'image/png'};
 createServer(async(req,res)=>{

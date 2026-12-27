@@ -9,7 +9,7 @@ export default async function handler(req,res){
  const send=(status,data)=>res.status(status).json(data);
  try{
  const url=new URL(req.url,'https://equicollect.local');
- const path=url.pathname.replace(/^\/api\/?/,'').replace(/\/$/,'');
+ const path=url.searchParams.get('route')??url.pathname.replace(/^\/api\/?/,'').replace(/\/$/,'');
  if(!['GET','POST'].includes(req.method))return send(405,{error:'Method not allowed'});
  if(req.method==='POST'){
   const origin=req.headers.origin;
