@@ -1,0 +1,26 @@
+{
+  "source_repository": "AaliyanShaikh/EquiCollect",
+  "source_commit": "9b760d5a4bb1d47ddd4557a7d173a38a05969294",
+  "artifacts": {
+    "models/equicollect_preprocessor.pkl": {
+      "sha256": "dee4b651c324e8ed62ebc80680f8f6c94aa8b4bee1147cbe51521e567cfe8dca",
+      "bytes": 8732
+    },
+    "models/equicollect_xgboost.pkl": {
+      "sha256": "751e8346448279f5514481f4fb670057ea599ba2e9cfe555aac64ba618edf04c",
+      "bytes": 11092032
+    },
+    "models/runtime/booster.json": {
+      "sha256": "7da9da5017e85492a47c54f3e704e308039587948583e95f2dd12e86dc20321f",
+      "bytes": 19234857
+    },
+    "models/runtime/preprocessor.json": {
+      "sha256": "7c875412c9c195d5a5fce40aa90e4f57f0b1b826069d6dc7b7ec44751d2772e3",
+      "bytes": 6647
+    },
+    "models/runtime/parity.json": {
+      "sha256": "ed1ea9616c2ec6be2476b197a385e86a09ef46842461115eaa7bf6f5bc24e1ba",
+      "bytes": 115662
+    }
+  }
+}
