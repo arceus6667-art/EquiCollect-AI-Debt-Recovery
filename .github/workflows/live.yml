@@ -1,7 +1,7 @@
 name: Verify live Vercel deployment
 on:
   push:
-    paths: ['.github/workflows/live.yml', 'api/**', 'vercel.json']
+    paths: ['.github/workflows/live.yml', 'api/**', 'vercel.json', 'src/**', 'scripts/smoke.mjs']
   workflow_dispatch:
 permissions:
   contents: read
@@ -16,12 +16,18 @@ jobs:
       - name: Check public frontend and live model API
         run: |
           python - <<'PY'
-          import urllib.request,json,time
+          import urllib.request,json,time,re
           base="https://equicollect-ai-debt-recovery.vercel.app"
           for attempt in range(60):
               try:
-                  with urllib.request.urlopen(base+"/api/accounts/EQ-1001/policy",timeout=15) as response:
-                      if response.status==200: break
+                  with urllib.request.urlopen(base+"/",timeout=15) as response:
+                      html=response.read().decode()
+                  script=re.search(r'src="(/assets/[^"]+\.js)"',html).group(1)
+                  with urllib.request.urlopen(base+script,timeout=15) as response:
+                      javascript=response.read().decode()
+                  if "Recover smarter." in javascript: break
+                  if attempt==59: raise RuntimeError("Updated UI is not deployed yet")
+                  time.sleep(5)
               except Exception:
                   if attempt==59: raise
                   time.sleep(5)

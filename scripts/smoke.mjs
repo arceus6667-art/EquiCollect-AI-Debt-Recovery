@@ -15,6 +15,7 @@ const review=data.accounts.find(a=>a.persona==='Human review');
 assert.equal((await fetch(base+'/api/accounts/'+review.id+'/action',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'})).status,409);
 const browser=await chromium.launch({headless:true});
 const page=await browser.newPage({viewport:{width:1440,height:1100},deviceScaleFactor:1});
+await page.emulateMedia({reducedMotion:'reduce'});
 const errors=[];page.on('pageerror',e=>errors.push(e.message));
 mkdirSync('docs',{recursive:true});
 await page.goto(base);await page.getByRole('heading',{name:'A clearer path to recovery.'}).waitFor();
