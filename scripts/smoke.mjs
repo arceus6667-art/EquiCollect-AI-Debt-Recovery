@@ -18,7 +18,7 @@ const page=await browser.newPage({viewport:{width:1440,height:1100},deviceScaleF
 const errors=[];page.on('pageerror',e=>errors.push(e.message));
 mkdirSync('docs',{recursive:true});
 await page.goto(base);await page.getByRole('heading',{name:'A clearer path to recovery.'}).waitFor();
-await page.getByText('Accounts in focus',{exact:false}).waitFor();
+await page.getByRole('heading',{name:'Accounts in focus',exact:false}).waitFor();
 await page.screenshot({path:'docs/dashboard.png',fullPage:true});
 await page.getByRole('button',{name:'Accounts',exact:false}).first().click();
 await page.getByRole('textbox',{name:'Search accounts'}).fill('Isha');
