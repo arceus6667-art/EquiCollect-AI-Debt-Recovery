@@ -223,3 +223,9 @@ Original trained model and research: [AaliyanShaikh/EquiCollect](https://github.
 <b>EquiCollect</b><br/>
 <sub>A little empathy. A better outcome.</sub>
 </div>
+
+## Hosted support chatbot
+
+The public synthetic demo includes the user-provided Noupe support widget. It is loaded once from `https://www.noupe.com/embed/01a2b65298607000849d98933fa67c79e18a.js`. Its provider scripts and frame are allowed through narrowly scoped CSP sources. The widget is not mounted in the authenticated private workspace, receives no account API integration, and cannot approve or change repayment plans. Chat messages are handled by the external provider; do not enter personal, loan or payment details into support chat. The portal's approved schedule flow remains a separate backend feature.
+
+Presentation materials: [four-minute two-speaker pitch and 20 tough Q&A questions](docs/PITCH_AND_QA.md).

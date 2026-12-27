@@ -41,7 +41,7 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; font-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+          "value": "default-src 'self'; script-src 'self' https://www.noupe.com/embed/01a2b65298607000849d98933fa67c79e18a.js https://www.noupe.com/s/umd/ https://cdn.jotfor.ms/s/umd/; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.noupe.com https://cdn.jotfor.ms https://www.jotform.com/assets/img/ai-agent/; connect-src 'self' https://www.noupe.com; font-src 'self'; frame-src https://www.noupe.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
         }
       ]
     }
