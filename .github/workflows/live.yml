@@ -1,0 +1,39 @@
+name: Verify live Vercel deployment
+on:
+  push:
+    paths: ['.github/workflows/live.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  production:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check public frontend and live model API
+        run: |
+          python - <<'PY'
+          import urllib.request,json
+          base="https://equicollect-ai-debt-recovery.vercel.app"
+          for path in ["/","/api/health","/api/dashboard"]:
+              with urllib.request.urlopen(base+path,timeout=45) as response:
+                  assert response.status==200
+                  body=response.read().decode()
+                  if path=="/": assert 'src="/assets/' in body
+                  elif path=="/api/health":
+                      data=json.loads(body); assert data["ok"] and data["target"]=="CURE_WITHIN_15_DAYS"
+                  else:
+                      data=json.loads(body); assert len(data["accounts"])==48
+                      assert data["model"]["trees"]==861
+                  print("PASS",path)
+          PY
+      - run: npm ci
+      - name: Test production browser flows
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium
+          sed "s@const base='http://127.0.0.1:4173'@const base='https://equicollect-ai-debt-recovery.vercel.app'@" scripts/smoke.mjs > scripts/live-smoke.mjs
+          node scripts/live-smoke.mjs
