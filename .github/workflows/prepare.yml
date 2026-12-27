@@ -28,15 +28,22 @@ jobs:
           curl --fail -L https://raw.githubusercontent.com/AaliyanShaikh/EquiCollect/9b760d5a4bb1d47ddd4557a7d173a38a05969294/NOTEBOOKS/05_customer_feature_engineering.ipynb -o provenance/upstream-notebooks/05_customer_feature_engineering.ipynb
           git hash-object models/equicollect_preprocessor.pkl | grep -x bc86c576a7cf938d1405b95a1d3da3a2ee85c861
           git hash-object models/equicollect_xgboost.pkl | grep -x 2c04b02f9fce18461d8528ddae58201e2210787b
-      - run: pip install xgboost==3.2.0 scikit-learn==1.8.0 pandas==2.3.3 joblib==1.5.3
+      - run: pip install xgboost==3.2.0 scikit-learn==1.8.0 pandas==2.3.3 joblib==1.5.3 pillow==12.0.0
       - run: python scripts/export_model.py
       - run: npm install
       - run: npm test
       - run: npm run build
+      - name: Browser and API integration checks
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium
+          node scripts/serve.mjs &
+          node scripts/smoke.mjs
+      - run: python scripts/readme_animation.py
       - name: Commit original model, portable model and lockfile
         run: |
           git config user.name "EquiCollect Build"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add models provenance package-lock.json
+          git add models provenance package-lock.json docs
           git diff --cached --quiet || git commit -m "Preserve upstream trained models and verified portable inference bundle"
           git push

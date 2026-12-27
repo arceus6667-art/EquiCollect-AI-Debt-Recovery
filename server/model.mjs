@@ -25,12 +25,13 @@ export function transform(input,schema=loadModel().schema){
  return output;
 }
 export function predictVector(vector,model=loadModel()){
+ if(model.schema.sparse_output) vector=vector.map(v=>v===0?NaN:v);
  let margin=model.baseMargin;
  for(const tree of model.trees){
    let node=0;
    while(tree.left_children[node]!==-1){
      const v=Math.fround(vector[tree.split_indices[node]]);
-     node=Number.isNaN(v)?(tree.default_left[node]?tree.left_children[node]:tree.right_children[node]):(v<tree.split_conditions[node]?tree.left_children[node]:tree.right_children[node]);
+     node=Number.isNaN(v)?(tree.default_left[node]?tree.left_children[node]:tree.right_children[node]):(v<Math.fround(tree.split_conditions[node])?tree.left_children[node]:tree.right_children[node]);
    }
    margin+=tree.split_conditions[node];
  }
@@ -42,7 +43,7 @@ export function baselineInput(){
  return Object.fromEntries([...schema.numeric.map((c,i)=>[c,schema.medians[i]]),...schema.categorical.map((c,i)=>[c,schema.categories[i][0]])]);
 }
 export function shapValues(input){
- const m=loadModel();return treeShap(transform(input),m.trees,m.baseMargin);
+ const m=loadModel();let v=transform(input);if(m.schema.sparse_output)v=v.map(x=>x===0?NaN:x);return treeShap(v,m.trees,m.baseMargin);
 }
 export function explain(input){
  const {schema}=loadModel();

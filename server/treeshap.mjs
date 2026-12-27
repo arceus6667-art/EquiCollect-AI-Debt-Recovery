@@ -32,7 +32,7 @@ function recurse(t,node,x,phi,parent,depth,zero,one,feature){
  }
  const split=t.split_indices[node],v=Math.fround(x[split]);
  const left=t.left_children[node],right=t.right_children[node];
- const hot=Number.isNaN(v)?(t.default_left[node]?left:right):(v<t.split_conditions[node]?left:right);
+ const hot=Number.isNaN(v)?(t.default_left[node]?left:right):(v<Math.fround(t.split_conditions[node])?left:right);
  const cold=hot===left?right:left;
  const cover=t.sum_hessian[node];
  const hotZero=t.sum_hessian[hot]/cover,coldZero=t.sum_hessian[cold]/cover;

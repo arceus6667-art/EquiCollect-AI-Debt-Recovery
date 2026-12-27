@@ -31,6 +31,7 @@ schema = {
  "scales":clean(num.named_steps["scaler"].scale_),
  "categories":[clean(c) for c in cat.named_steps["encoder"].categories_],
  "categorical_fill":cat.named_steps["imputer"].fill_value,
+ "sparse_output":bool(pre.sparse_output_),
  "feature_names":list(pre.get_feature_names_out()),
  "source_commit":"9b760d5a4bb1d47ddd4557a7d173a38a05969294",
  "target":"CURE_WITHIN_15_DAYS",
@@ -48,8 +49,8 @@ for i in range(30):
     frame = pd.DataFrame([row], columns=list(pre.feature_names_in_))
     transformed = pre.transform(frame)
     prob = float(model.predict_proba(transformed)[0,1])
-    if hasattr(transformed,"toarray"): transformed = transformed.toarray()
     contributions = booster.predict(xgb.DMatrix(transformed),pred_contribs=True)[0].tolist()
+    if hasattr(transformed,"toarray"): transformed = transformed.toarray()
     cases.append({"input":row,"probability":prob,"transformed":transformed[0].tolist(),"shap":contributions})
 (out / "parity.json").write_text(json.dumps(cases,separators=(",",":")))
 manifest = {"source_repository":"AaliyanShaikh/EquiCollect","source_commit":schema["source_commit"],"artifacts":{}}
