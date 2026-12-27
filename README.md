@@ -183,6 +183,7 @@ The repository workflow:
 - Compares JavaScript predictions with Python XGBoost on 30 complete and missing-value records.
 - Compares exact TreeSHAP values with native XGBoost contributions and checks margin reconstruction.
 - Tests IST boundaries, every policy hold and repayment rounding.
+- Runs private sign-in, tampered-session rejection, login rate limits, import rollback and persistent audit checks against a fresh Postgres service.
 - Runs the TypeScript check and production build.
 - Tests account search, explanations, borrower requests, guided answers, API isolation and mobile layout in Chromium.
 - Captures the actual screenshots shown in this README.

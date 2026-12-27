@@ -11,6 +11,15 @@ concurrency:
 jobs:
   prepare:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: equicollect
+          POSTGRES_PASSWORD: ci-only-password
+          POSTGRES_DB: equicollect_test
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 3s --health-retries 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -32,6 +41,8 @@ jobs:
       - run: python scripts/export_model.py
       - run: npm install
       - run: npm test
+        env:
+          TEST_DATABASE_URL: postgres://equicollect:ci-only-password@localhost:5432/equicollect_test
       - run: npm run build
       - name: Browser and API integration checks
         run: |

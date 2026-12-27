@@ -2,7 +2,7 @@ import postgres from 'postgres';
 import {scryptSync,timingSafeEqual,randomBytes,createHmac} from 'node:crypto';
 let db;
 export function configured(){return Boolean(process.env.DATABASE_URL&&process.env.SESSION_SECRET&&process.env.ADMIN_EMAIL&&process.env.ADMIN_PASSWORD);}
-export function sql(){if(!db)db=postgres(process.env.DATABASE_URL,{ssl:'require',max:1,prepare:false,idle_timeout:20});return db;}
+export function sql(){if(!db)db=postgres(process.env.DATABASE_URL,{ssl:['localhost','127.0.0.1'].includes(new URL(process.env.DATABASE_URL).hostname)?false:'require',max:1,prepare:false,idle_timeout:20});return db;}
 export function makeSession(){
  const payload=Buffer.from(JSON.stringify({sub:process.env.ADMIN_EMAIL,exp:Date.now()+8*3600000,nonce:randomBytes(12).toString('hex')})).toString('base64url');
  return payload+'.'+createHmac('sha256',process.env.SESSION_SECRET).update(payload).digest('base64url');
