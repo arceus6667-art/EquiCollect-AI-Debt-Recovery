@@ -39,7 +39,7 @@ export default async function handler(req,res){
  let accounts;
  if(isPrivate){const db=sql();accounts=(await db`select payload from eq_accounts order by created_at desc limit 1000`).map(r=>r.payload);}
  else accounts=demoAccounts();
- if(path==='dashboard')return send(200,{accounts,summary:overview(accounts),mode:isPrivate?'private':'demo',model:{source:loadModel().source,target:'Cure within 15 days',trees:loadModel().trees.length,explanation:'Baseline feature sensitivity'},policies:accounts.map(a=>({id:a.id,...evaluatePolicy(a)}))});
+ if(path==='dashboard')return send(200,{accounts,summary:overview(accounts),mode:isPrivate?'private':'demo',model:{source:loadModel().source,target:'Cure within 15 days',trees:loadModel().trees.length,explanation:'Exact TreeSHAP'},policies:accounts.map(a=>({id:a.id,...evaluatePolicy(a)}))});
  if(path==='audit'){
   if(!isPrivate)return send(200,{events:[],demo:true});
   const db=sql();return send(200,{events:await db`select id,account_id,event_type,detail,created_at from eq_events order by created_at desc limit 100`});

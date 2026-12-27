@@ -1,3 +1,4 @@
+import {treeShap} from './treeshap.mjs';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 let bundle;
@@ -40,15 +41,18 @@ export function baselineInput(){
  const {schema}=loadModel();
  return Object.fromEntries([...schema.numeric.map((c,i)=>[c,schema.medians[i]]),...schema.categorical.map((c,i)=>[c,schema.categories[i][0]])]);
 }
+export function shapValues(input){
+ const m=loadModel();return treeShap(transform(input),m.trees,m.baseMargin);
+}
 export function explain(input){
  const {schema}=loadModel();
- const probability=predict(input);
- const baseline=baselineInput();
- const factors=[];
- for(const feature of [...schema.numeric,...schema.categorical]){
-   if(input[feature]===undefined||input[feature]===null||input[feature]===baseline[feature]) continue;
-   const delta=probability-predict({...input,[feature]:baseline[feature]});
-   factors.push({feature,label:feature.toLowerCase().replaceAll('_',' '),value:input[feature],delta});
- }
- return {probability,method:'baseline feature sensitivity',description:'Change in cure probability when one input is reset to its training baseline. These are sensitivity effects, not SHAP values or causal explanations.',factors:factors.sort((a,b)=>Math.abs(b.delta)-Math.abs(a.delta)).slice(0,6)};
+ const shap=shapValues(input);
+ const grouped=new Map();
+ schema.feature_names.forEach((transformed,i)=>{
+   const name=transformed.split('__').slice(1).join('__');
+   const source=[...schema.numeric,...schema.categorical].sort((a,b)=>b.length-a.length).find(c=>name===c||name.startsWith(c+'_')||name==='missingindicator_'+c)??name;
+   grouped.set(source,(grouped.get(source)??0)+shap.values[i]);
+ });
+ const factors=[...grouped].map(([feature,delta])=>({feature,label:feature.toLowerCase().replaceAll('_',' '),value:input[feature]??'Unknown',delta})).sort((a,b)=>Math.abs(b.delta)-Math.abs(a.delta));
+ return {probability:predict(input),method:'TreeSHAP',bias:shap.bias,allFactors:factors,description:'Exact path-dependent TreeSHAP contributions, aggregated by original feature. Positive log-odds contributions support predicted cure; negative contributions reduce it. These are associations, not causal effects.',factors:factors.slice(0,6)};
 }

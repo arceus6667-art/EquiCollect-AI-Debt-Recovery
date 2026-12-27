@@ -11,6 +11,8 @@ out.mkdir(parents=True, exist_ok=True)
 pre = joblib.load(models / "equicollect_preprocessor.pkl")
 model = joblib.load(models / "equicollect_xgboost.pkl")
 booster = model.get_booster()
+if hasattr(model, "best_iteration"):
+    booster = booster[:model.best_iteration + 1]
 booster.save_model(out / "booster.json")
 num = pre.named_transformers_["numerical"]
 cat = pre.named_transformers_["categorical"]
