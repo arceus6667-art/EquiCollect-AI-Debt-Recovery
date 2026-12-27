@@ -204,6 +204,25 @@ The repository workflow:
 
 The deck's **35% lower call-centre cost**, **2.5× faster hardship resolution**, and **100% contact-window adherence** are **project targets, not measured outcomes**. Its monthly fee per active account and optional 1% success fee are proposed business-model ideas; billing is not implemented.
 
+## Contributors
+
+<table>
+  <tr>
+    <td align="center">
+      <a href="https://github.com/AaliyanShaikh"><img src="https://github.com/AaliyanShaikh.png?size=96" width="80" height="80" alt="AaliyanShaikh"/></a><br/>
+      <a href="https://github.com/AaliyanShaikh"><b>@AaliyanShaikh</b></a>
+    </td>
+    <td align="center">
+      <a href="https://github.com/AyanShaikh-1"><img src="https://github.com/AyanShaikh-1.png?size=96" width="80" height="80" alt="AyanShaikh-1"/></a><br/>
+      <a href="https://github.com/AyanShaikh-1"><b>@AyanShaikh-1</b></a>
+    </td>
+    <td align="center">
+      <a href="https://github.com/Era037"><img src="https://github.com/Era037.png?size=96" width="80" height="80" alt="Era037"/></a><br/>
+      <a href="https://github.com/Era037"><b>@Era037</b></a>
+    </td>
+  </tr>
+</table>
+
 ## Team & attribution
 
 **Team Cosmos · 14445_A · PS01 Fintech · India**
